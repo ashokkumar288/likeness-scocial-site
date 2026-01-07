@@ -2,8 +2,12 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { useState } from 'react'
+import ContactModal from '@/components/ContactModal'
 
 export default function Home() {
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false)
+
   return (
     <main className="overflow-hidden">
       {/* Hero Section - Asymmetric Design */}
@@ -38,12 +42,13 @@ export default function Home() {
             </p>
 
             <div className="flex flex-wrap gap-4">
-              <a
-                href="#contact"
+              <button
+                onClick={() => setIsContactModalOpen(true)}
                 className="px-8 py-4 bg-gradient-to-r from-neon-pink to-neon-purple rounded-full font-semibold text-lg hover:shadow-xl hover:shadow-neon-pink/50 transition-all hover:scale-105"
               >
-                Book a Platform Demo
-              </a>
+                {/* Book a Platform Demo */}
+                Contact Us
+              </button>
               <Link
                 href="/platform"
                 className="px-8 py-4 glass rounded-full font-semibold text-lg hover-lift"
@@ -305,12 +310,12 @@ export default function Home() {
             your athletes and sponsors.
           </p>
 
-          <a
-            href="https://calendly.com/your-link"
+          <button
+            onClick={() => setIsContactModalOpen(true)}
             className="inline-block px-12 py-6 bg-gradient-to-r from-neon-pink to-neon-purple rounded-full font-bold text-2xl hover:shadow-2xl hover:shadow-neon-pink/50 transition-all hover:scale-105"
           >
             Book Your Demo Today
-          </a>
+          </button>
 
           <p className="mt-8 text-gray-400 text-sm">
             ⚡ Limited pilot spots available for QI 2026—secure yours now.
@@ -348,6 +353,12 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Contact Modal */}
+      <ContactModal
+        isOpen={isContactModalOpen}
+        onClose={() => setIsContactModalOpen(false)}
+      />
     </main>
   )
 }

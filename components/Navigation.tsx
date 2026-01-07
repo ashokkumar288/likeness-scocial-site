@@ -29,7 +29,7 @@ export default function Navigation() {
               href="#contact"
               className="px-6 py-2 bg-gradient-to-r from-neon-pink to-neon-purple rounded-full hover:shadow-lg hover:shadow-neon-pink/50 transition-all"
             >
-              Book Demo
+              Contact Us
             </a>
           </div>
 
